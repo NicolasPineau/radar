@@ -15,14 +15,13 @@ html,body{margin:0;height:100%;background:#0c0f16;color:#eef1f7;font-family:syst
 .p.on{background:#ffd76a;color:#2a1d00}.p.off{background:none;color:#66708a;border:1.5px solid #3a4357}
 #mil{flex:1;min-height:0;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center}
 #cr{font-size:min(34vw,30vh);font-weight:800;line-height:1;font-variant-numeric:tabular-nums;letter-spacing:-.03em}
-#cr.w{color:#ffb347}#cr.pa{color:#7f8aa3}
+#cr.w{color:#ffb347}
 #sous{font-size:16px;color:#9aa4b8;margin-top:6px}
 #proch{border-radius:14px;padding:11px 14px;border:2px solid}
 .et{border-color:#e5484d!important}.al{border-color:#30a46c!important}
 #proch .a{font-size:21px;font-weight:800}.et .a{color:#ff8b8e}.al .a{color:#5fd69a}
 .n{display:flex;flex-wrap:wrap;gap:8px;margin:7px 0}.n b{width:46px;height:46px;border-radius:50%;border:3px solid;display:grid;place-items:center;font-size:21px}
 .et .n b{border-color:#e5484d}.al .n b{border-color:#30a46c}
-.r{font-size:15px;line-height:1.35;color:#c5ccdb}
 .bt{display:flex;gap:8px}button{font:600 16px system-ui,-apple-system,Roboto,Arial,sans-serif;border:0;border-radius:12px;background:#232b3d;color:#eef1f7;height:46px;flex:1;padding:0 4px}
 button:active{filter:brightness(1.3)}#go{background:#30a46c;font-size:24px;font-weight:800;height:76px;width:100%;flex:none}
 #rs{color:#ff9a9d}
@@ -31,7 +30,7 @@ button:active{filter:brightness(1.3)}#go{background:#30a46c;font-size:24px;font-
 #act .a{font-size:min(14.5vw,11vh);font-weight:900;line-height:1;color:#fff}#act .z{font-size:22px;font-weight:600}
 #act .n{flex:1;min-height:0;justify-content:center;align-content:center;gap:min(4vw,2.4vh);margin:0}
 #act .n b{width:var(--d);height:var(--d);font-size:calc(var(--d)*.5);border:min(1.4vw,6px) solid #fff;background:rgba(0,0,0,.18)}
-#act .r{font-size:17px;color:#fff}#suiv{font-size:17px;font-weight:700;background:rgba(0,0,0,.35);border-radius:10px;padding:8px}
+#suiv{font-size:19px;font-weight:700;background:rgba(0,0,0,.35);border-radius:10px;padding:10px}
 #suiv:empty{display:none}#ok{background:#e6e2d8;color:#111;font-size:40px;font-weight:900;height:min(23vh,150px);flex:none;border-radius:20px}
 #cf{position:fixed;inset:0;background:rgba(0,0,0,.8);display:none;place-items:center;padding:24px}#cf.v{display:grid}#cf>div{background:#1b2231;border-radius:16px;padding:20px;width:100%;max-width:360px;font-size:19px;text-align:center}#cf .bt{margin-top:18px}
 #hl{font-size:13px;text-align:center;color:#9aa4b8}#hl.o{color:#5fd69a}
@@ -41,27 +40,26 @@ button:active{filter:brightness(1.3)}#go{background:#30a46c;font-size:24px;font-
  <div id="mil"><div id="cr"></div><div id="sous"></div></div>
  <div id="proch"></div>
  <button id="go">DÉPART</button>
- <div class="bt" id="cal"><button data-d="-10">−10 s</button><button data-d="-1">−1 s</button><button data-d="1">+1 s</button><button data-d="10">+10 s</button></div>
- <div class="bt"><button id="pa">Pause</button><button id="rs">Remettre à zéro</button></div>
+ <div class="bt"><button id="rs">Remettre à zéro</button></div>
  <div id="hl">Préparation du mode sans réseau…</div>
 </div>
-<div id="act"><div class="a"></div><div class="z"></div><div class="n"></div><div class="r"></div><div id="suiv"></div><button id="ok">OK</button></div>
+<div id="act"><div class="a"></div><div class="z"></div><div class="n"></div><div id="suiv"></div><button id="ok">OK</button></div>
 <div id="cf"><div>Tout remettre à zéro ?<div class="bt"><button id="non">Non</button><button id="oui" style="background:#e5484d">Oui</button></div></div></div>
 <script>
 // Temps de la bande son v13 (conduite lumiere v9), en secondes
 const A=[
- [0,'e',[9],'','Au démarrage de la bande son'],
- [171,'e',[7,8],'Chœur','Après « La bougie de la paix, attristée par cette cacophonie, s’éteignit. », sur la note de piano grave'],
- [304,'e',[5,6],'Nef droite','Après « La bougie de l’amour, oubliée, s’éteignit elle aussi. », sur la note de piano grave'],
- [376,'e',[13,14],'Nef gauche (tableau de gauche)','Après « La bougie de la foi, blessée, s’éteignit à son tour. », sur la note de piano grave'],
- [385,'e',[12,11,10,3,2],'Nef centrale','Après « C’est à ce moment que survint une coupure de courant. », avant « Noir complet »'],
- [458,'a',[8,7],'Chœur','Après « À l’instant où les petites filles rallumaient la bougie » (Paix)'],
- [556,'a',[6,5],'Nef droite','Après « Alors que les petites filles rallumaient la bougie » (Amour)'],
- [675,'a',[14,13],'Nef gauche (tableau de gauche)','Après « À l’instant où les petites filles rallumaient la dernière bougie » (Foi)'],
- [705,'a',[2,3,10,11,12],'Nef centrale','Après « Le chant retentit alors plus fort »'],
- [839,'a',[9],'','Après la dernière phrase « …une seule petite flamme pour rallumer toutes les autres. »']];
-const L=[2,3,5,6,7,8,9,10,11,12,13,14],$=i=>document.getElementById(i),C='lumieres-v13';
-// E : ref = instant du depart (horloge), t = position en pause, k = nombre d'actions validees
+ [0,'e',[9],''],
+ [171,'e',[7,8],'Chœur'],
+ [304,'e',[5,6],'Nef droite'],
+ [376,'e',[13,14],'Nef gauche (tableau de gauche)'],
+ [385,'e',[12,11,10,3,2],'Nef centrale'],
+ [458,'a',[8,7],'Chœur'],
+ [556,'a',[6,5],'Nef droite'],
+ [675,'a',[14,13],'Nef gauche (tableau de gauche)'],
+ [705,'a',[2,3,10,11,12],'Nef centrale'],
+ [839,'a',[9],'']];
+const L=[2,3,5,6,7,8,9,10,11,12,13,14],$=i=>document.getElementById(i),C='lumieres-v13b';
+// E : ref = instant du depart (horloge), t = 0, k = nombre d'actions validees
 let E={go:false,marche:false,ref:0,t:0,k:0},vib=-1,vu='';
 try{E=Object.assign(E,JSON.parse(localStorage.getItem(C)||'{}'))}catch(e){}
 const garde=()=>{try{localStorage.setItem(C,JSON.stringify(E))}catch(e){}};
@@ -70,8 +68,6 @@ const mn=s=>{s=Math.max(0,s);return Math.floor(s/60)+':'+String(Math.floor(s%60)
 const nom=a=>a[1]==='e'?'ÉTEINDRE':'ALLUMER',cl=a=>a[1]==='e'?'et':'al',ro=a=>a[2].map(x=>'<b>'+x+'</b>').join('');
 let wl=null;async function eveil(){try{if(navigator.wakeLock&&(!wl||wl.released))wl=await navigator.wakeLock.request('screen')}catch(e){}}
 document.addEventListener('visibilitychange',()=>{if(!document.hidden&&E.go)eveil()});
-function va(d){const p=Math.max(0,pos()+d);if(E.marche)E.ref=Date.now()-p*1000;else E.t=p;
-  while(E.k>0&&A[E.k-1][0]>p)E.k--;vib=-1;garde();dessine()}
 function dessine(){
   const p=pos(),a=A[E.k],due=E.go&&a&&p>=a[0],b=A[E.k+1];
   const cle=E.k+'|'+E.go+'|'+due;
@@ -80,27 +76,25 @@ function dessine(){
     $('et').textContent=on.size===L.length?'pleine lumière':on.size?on.size+' allumée'+(on.size>1?'s':'')+', '+(L.length-on.size)+' éteinte'+(L.length-on.size>1?'s':''):'tout est éteint';
     $('lam').innerHTML=L.map(n=>'<span class="p '+(on.has(n)?'on':'off')+'">'+n+'</span>').join('');
     $('proch').style.display=a?'':'none';
-    if(a){$('proch').className=cl(a);$('proch').innerHTML='<div class="t">Prochaine action, à '+mn(a[0])+'</div><div class="a">'+nom(a)+(a[3]?' : '+a[3]:'')+'</div><div class="n">'+ro(a)+'</div><div class="r">'+a[4]+'</div>'}
-    $('go').style.display=E.go?'none':'';$('cal').style.display=E.go&&a?'':'none';$('pa').style.display=E.go&&a?'':'none';
+    if(a){$('proch').className=cl(a);$('proch').innerHTML='<div class="t">Prochaine action, à '+mn(a[0])+'</div><div class="a">'+nom(a)+(a[3]?' : '+a[3]:'')+'</div><div class="n">'+ro(a)+'</div>'}
+    $('go').style.display=E.go?'none':'';
     const Z=$('act');Z.className=due?'v '+cl(a):'';
-    if(due){const q=s=>Z.querySelector(s);q('.a').textContent=nom(a);q('.z').textContent=a[3];q('.n').innerHTML=ro(a);q('.r').textContent=a[4];
+    if(due){const q=s=>Z.querySelector(s);q('.a').textContent=nom(a);q('.z').textContent=a[3];q('.n').innerHTML=ro(a);
       const n=a[2].length;Z.style.setProperty('--d',n===1?'min(52vw,30vh)':n===2?'min(38vw,26vh)':'min(26vw,15vh)');
       if(vib!==E.k){vib=E.k;try{navigator.vibrate&&navigator.vibrate([300,120,300])}catch(e){}}}
   }
   const c=$('cr');
-  if(!E.go){c.textContent='Prêt';c.className='';$('sous').textContent='Appuie sur DÉPART quand la bande son démarre'}
+  if(!E.go){c.textContent='Prêt';c.className='';$('sous').textContent='Appuie sur DÉPART au signal'}
   else if(!a){c.textContent='Fini';c.className='';$('sous').textContent='Toutes les lumières sont rallumées. Merci Claude !'}
-  else{const r=Math.max(0,Math.ceil(a[0]-p));c.textContent=r>=60?mn(r):r;c.className=!E.marche?'pa':r<=10?'w':'';$('sous').textContent=(E.marche?'':'EN PAUSE · ')+'bande son : '+mn(p)}
+  else{const r=Math.max(0,Math.ceil(a[0]-p));c.textContent=r>=60?mn(r):r;c.className=r<=10?'w':'';$('sous').textContent=''}
   if(due&&b){const r=Math.ceil(b[0]-p);$('suiv').textContent=r<=20?(r>0?'Ensuite, dans '+r+' s : ':'EN RETARD : ')+nom(b)+' '+b[2].join(', '):''}else $('suiv').textContent='';
-  $('pa').textContent=E.marche?'Pause':'Reprendre';$('pa').style.background=E.marche?'':'#30a46c';
 }
 $('go').onclick=()=>{E={go:true,marche:true,ref:Date.now(),t:0,k:0};vib=-1;garde();eveil();dessine()};
 $('ok').onclick=()=>{E.k++;garde();eveil();dessine()};
-$('pa').onclick=()=>{if(E.marche){E.t=pos();E.marche=false}else{E.ref=Date.now()-E.t*1000;E.marche=true;eveil()}garde();dessine()};
-document.querySelectorAll('#cal button').forEach(b=>b.onclick=()=>va(+b.dataset.d));
 $('rs').onclick=()=>$('cf').classList.add('v');$('non').onclick=()=>$('cf').classList.remove('v');
 $('oui').onclick=()=>{E={go:false,marche:false,ref:0,t:0,k:0};vu='';garde();$('cf').classList.remove('v');dessine()};
 setInterval(dessine,100);dessine();
+if('serviceWorker'in navigator){const av=!!navigator.serviceWorker.controller;navigator.serviceWorker.addEventListener('controllerchange',()=>{if(av&&!E.go)location.reload()})}
 if('serviceWorker'in navigator)navigator.serviceWorker.register("sw.js").then(()=>navigator.serviceWorker.ready).then(async()=>{
   const ok=await caches.match("./");$('hl').textContent=ok?'✓ Prêt : fonctionne sans réseau':'Recharge la page une fois avec du réseau';if(ok)$('hl').className='o'}).catch(()=>{$('hl').textContent='Mode sans réseau indisponible sur ce navigateur'});
 else $('hl').textContent='Mode sans réseau indisponible sur ce navigateur';
