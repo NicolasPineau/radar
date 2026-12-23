@@ -33,7 +33,7 @@ button:active{filter:brightness(1.3)}#go{background:#30a46c;font-size:24px;font-
 #suiv{font-size:19px;font-weight:700;background:rgba(0,0,0,.35);border-radius:10px;padding:10px}
 #suiv:empty{display:none}#ok{background:#e6e2d8;color:#111;font-size:40px;font-weight:900;height:min(23vh,150px);flex:none;border-radius:20px}
 #cf{position:fixed;inset:0;background:rgba(0,0,0,.8);display:none;place-items:center;padding:24px}#cf.v{display:grid}#cf>div{background:#1b2231;border-radius:16px;padding:20px;width:100%;max-width:360px;font-size:19px;text-align:center}#cf .bt{margin-top:18px}
-#hl{font-size:13px;text-align:center;color:#9aa4b8}#hl.o{color:#5fd69a}
+#hl:empty{display:none}#hl{font-size:13px;text-align:center;color:#9aa4b8}#hl.o{color:#5fd69a}
 </style></head><body>
 <div id="app">
  <div id="etat"><div class="t">État actuel : <span id="et"></span></div><div class="l" id="lam"></div></div>
@@ -41,7 +41,7 @@ button:active{filter:brightness(1.3)}#go{background:#30a46c;font-size:24px;font-
  <div id="proch"></div>
  <button id="go">DÉPART</button>
  <div class="bt"><button id="rs">Remettre à zéro</button></div>
- <div id="hl">Préparation du mode sans réseau…</div>
+ <div id="hl"></div>
 </div>
 <div id="act"><div class="a"></div><div class="z"></div><div class="n"></div><div id="suiv"></div><button id="ok">OK</button></div>
 <div id="cf"><div>Tout remettre à zéro ?<div class="bt"><button id="non">Non</button><button id="oui" style="background:#e5484d">Oui</button></div></div></div>
@@ -96,6 +96,6 @@ $('oui').onclick=()=>{E={go:false,marche:false,ref:0,t:0,k:0};vu='';garde();$('c
 setInterval(dessine,100);dessine();
 if('serviceWorker'in navigator){const av=!!navigator.serviceWorker.controller;navigator.serviceWorker.addEventListener('controllerchange',()=>{if(av&&!E.go)location.reload()})}
 if('serviceWorker'in navigator)navigator.serviceWorker.register("sw.js").then(()=>navigator.serviceWorker.ready).then(async()=>{
-  const ok=await caches.match("./");$('hl').textContent=ok?'✓ Prêt : fonctionne sans réseau':'Rechargez la page une fois avec du réseau';if(ok)$('hl').className='o'}).catch(()=>{$('hl').textContent='Mode sans réseau indisponible sur ce navigateur'});
+  const ok=await caches.match("./");$('hl').textContent=ok?'':'Rechargez la page une fois avec du réseau';if(ok)$('hl').className='o'}).catch(()=>{$('hl').textContent='Mode sans réseau indisponible sur ce navigateur'});
 else $('hl').textContent='Mode sans réseau indisponible sur ce navigateur';
 </script></body></html>
