@@ -84,7 +84,7 @@ function dessine(){
       if(vib!==E.k){vib=E.k;try{navigator.vibrate&&navigator.vibrate([300,120,300])}catch(e){}}}
   }
   const c=$('cr');
-  if(!E.go){c.textContent='Prêt';c.className='';$('sous').textContent='Appuie sur DÉPART au signal'}
+  if(!E.go){c.textContent='Prêt';c.className='';$('sous').textContent='Appuyez sur DÉPART au signal'}
   else if(!a){c.textContent='Fini';c.className='';$('sous').textContent='Toutes les lumières sont rallumées. Merci Claude !'}
   else{const r=Math.max(0,Math.ceil(a[0]-p));c.textContent=r>=60?mn(r):r;c.className=r<=10?'w':'';$('sous').textContent=''}
   if(due&&b){const r=Math.ceil(b[0]-p);$('suiv').textContent=r<=20?(r>0?'Ensuite, dans '+r+' s : ':'EN RETARD : ')+nom(b)+' '+b[2].join(', '):''}else $('suiv').textContent='';
@@ -96,6 +96,6 @@ $('oui').onclick=()=>{E={go:false,marche:false,ref:0,t:0,k:0};vu='';garde();$('c
 setInterval(dessine,100);dessine();
 if('serviceWorker'in navigator){const av=!!navigator.serviceWorker.controller;navigator.serviceWorker.addEventListener('controllerchange',()=>{if(av&&!E.go)location.reload()})}
 if('serviceWorker'in navigator)navigator.serviceWorker.register("sw.js").then(()=>navigator.serviceWorker.ready).then(async()=>{
-  const ok=await caches.match("./");$('hl').textContent=ok?'✓ Prêt : fonctionne sans réseau':'Recharge la page une fois avec du réseau';if(ok)$('hl').className='o'}).catch(()=>{$('hl').textContent='Mode sans réseau indisponible sur ce navigateur'});
+  const ok=await caches.match("./");$('hl').textContent=ok?'✓ Prêt : fonctionne sans réseau':'Rechargez la page une fois avec du réseau';if(ok)$('hl').className='o'}).catch(()=>{$('hl').textContent='Mode sans réseau indisponible sur ce navigateur'});
 else $('hl').textContent='Mode sans réseau indisponible sur ce navigateur';
 </script></body></html>
